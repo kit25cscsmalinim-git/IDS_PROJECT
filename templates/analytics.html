@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='dashboard.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🛡 AI IDS</h2>
+
+<ul>
+
+<li onclick="window.location='/dashboard'">
+🏠 Dashboard
+</li>
+
+<li onclick="window.location='/history'">
+📜 History
+</li>
+
+<li class="active">
+📊 Analytics
+</li>
+
+<li onclick="window.location='/logout'">
+🚪 Logout
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>📊 Analytics Dashboard</h1>
+
+<p>AI Intrusion Detection Insights</p>
+
+</div>
+
+</div>
+
+<!-- KPI Cards -->
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Scans</h3>
+
+<h1>{{ total_scans }}</h1>
+
+</div>
+
+<div class="card danger">
+
+<h3>High Risk</h3>
+
+<h1>{{ high }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Medium Risk</h3>
+
+<h1>{{ medium }}</h1>
+
+</div>
+
+<div class="card success">
+
+<h3>Low Risk</h3>
+
+<h1>{{ low }}</h1>
+
+</div>
+
+<div class="card risk">
+
+<h3>Average Attack %</h3>
+
+<h1>{{ avg_attack }}%</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Safe Rate</h3>
+
+<h1>{{ safe_rate }}%</h1>
+
+</div>
+
+</div>
+
+<!-- Charts -->
+
+<div class="chart-container">
+
+<div class="chart-box">
+
+<h2>Risk Distribution</h2>
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h2>Network Safety</h2>
+
+<canvas id="safeChart"></canvas>
+
+</div>
+
+</div>
+
+<!-- Scan Table -->
+
+<div class="summary">
+
+<h2>Recent Scans</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Filename</th>
+
+<th>Attack %</th>
+
+<th>Risk</th>
+
+<th>Date</th>
+
+</tr>
+
+{% for scan in scans[:10] %}
+
+<tr>
+
+<td>{{ scan.id }}</td>
+
+<td>{{ scan.filename }}</td>
+
+<td>{{ scan.attack_percentage }}%</td>
+
+<td>{{ scan.risk }}</td>
+
+<td>{{ scan.upload_date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("riskChart"),{
+
+type:"doughnut",
+
+data:{
+
+labels:["Low","Medium","High"],
+
+datasets:[{
+
+data:[{{ low }},{{ medium }},{{ high }}],
+
+backgroundColor:[
+
+"#00E676",
+
+"#FFC107",
+
+"#FF5252"
+
+]
+
+}]
+
+}
+
+});
+
+new Chart(document.getElementById("safeChart"),{
+
+type:"bar",
+
+data:{
+
+labels:["Average Attack","Safe Network"],
+
+datasets:[{
+
+data:[{{ avg_attack }},{{ safe_rate }}]
+
+}]
+
+},
+
+options:{
+
+plugins:{
+
+legend:{
+
+display:false
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

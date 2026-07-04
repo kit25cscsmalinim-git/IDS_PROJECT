@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Settings</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🛡 AI IDS</h2>
+
+<ul>
+
+<li onclick="window.location='/dashboard'">
+🏠 Dashboard
+</li>
+
+<li onclick="window.location='/history'">
+📜 History
+</li>
+
+<li onclick="window.location='/analytics'">
+📊 Analytics
+</li>
+
+<li class="active">
+⚙ Settings
+</li>
+
+<li onclick="window.location='/logout'">
+🚪 Logout
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>⚙ Settings</h1>
+
+<br>
+<div class="summary">
+
+<h2>👤 Profile</h2>
+
+<table>
+
+<tr>
+
+<th>Username</th>
+
+<td>{{ username }}</td>
+
+</tr>
+
+<tr>
+
+<th>Role</th>
+
+<td>Administrator</td>
+
+</tr>
+
+<tr>
+
+<th>AI Model</th>
+
+<td>Random Forest</td>
+
+</tr>
+
+<tr>
+
+<th>Database</th>
+
+<td>SQLite</td>
+
+</tr>
+
+</table>
+
+</div>
+<div class="summary">
+
+<h2>🔐 Change Password</h2>
+
+<form action="/change_password" method="POST">
+
+<div style="margin-bottom:20px;">
+
+<label>Current Password</label>
+
+<br><br>
+
+<input type="password"
+name="current_password"
+required>
+
+</div>
+
+<div style="margin-bottom:20px;">
+
+<label>New Password</label>
+
+<br><br>
+
+<input type="password"
+name="new_password"
+required>
+
+</div>
+
+<div>
+
+<button type="submit">
+
+Update Password
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+<div class="summary">
+
+<h2>🖥 System Information</h2>
+
+<table>
+
+<tr>
+
+<th>Python Version</th>
+
+<td>{{ python_version }}</td>
+
+</tr>
+
+<tr>
+
+<th>Flask Version</th>
+
+<td>{{ flask_version }}</td>
+
+</tr>
+
+<tr>
+
+<th>Operating System</th>
+
+<td>{{ os_name }}</td>
+
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td style="color:#00E676">
+
+Running
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+<div class="summary">
+
+<h2>🤖 AI Configuration</h2>
+
+<table>
+
+<tr>
+
+<th>Model</th>
+
+<td>Random Forest</td>
+
+</tr>
+
+<tr>
+
+<th>Confidence Threshold</th>
+
+<td>90%</td>
+
+</tr>
+
+<tr>
+
+<th>Auto Report</th>
+
+<td>Enabled</td>
+
+</tr>
+
+<tr>
+
+<th>Prediction Engine</th>
+
+<td>Active</td>
+
+</tr>
+
+</table>
+
+</div>
+<div style="margin-top:30px;">
+
+<a href="/dashboard" class="download-btn">
+
+⬅ Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

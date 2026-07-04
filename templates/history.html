@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan History</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='dashboard.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="main" style="margin-left:0;">
+
+<div class="topbar">
+
+<div>
+
+<h1>📜 Scan History</h1>
+
+<p>Previous AI Intrusion Detection Scans</p>
+
+</div>
+
+
+<a href="/dashboard" class="download-btn">
+⬅ Dashboard
+</a>
+
+</div>
+<div style="margin-bottom:20px; display:flex; gap:15px;">
+
+    <a href="/export/csv" class="download-btn">
+        📄 Export CSV
+    </a>
+
+    <a href="/export/excel" class="download-btn">
+        📗 Export Excel
+    </a>
+
+</div>
+<!-- Search & Filter -->
+
+<div class="upload-card">
+
+<form method="GET" action="/history">
+
+<input
+type="text"
+name="search"
+placeholder="🔍 Search filename..."
+value="{{ search }}"
+style="padding:12px;width:260px;">
+
+<select
+name="risk"
+style="padding:12px;border-radius:10px;">
+
+<option value="">All Risk</option>
+
+<option value="LOW"
+{% if risk=="LOW" %}selected{% endif %}>
+LOW
+</option>
+
+<option value="MEDIUM"
+{% if risk=="MEDIUM" %}selected{% endif %}>
+MEDIUM
+</option>
+
+<option value="HIGH"
+{% if risk=="HIGH" %}selected{% endif %}>
+HIGH
+</option>
+
+</select>
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+</div>
+
+<!-- History Table -->
+
+<div class="summary">
+
+<h2>Scan Records</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Filename</th>
+
+<th>Total</th>
+
+<th>Normal</th>
+
+<th>Attack</th>
+
+<th>Attack %</th>
+
+<th>Risk</th>
+
+<th>Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+{% for scan in scans %}
+
+<tr>
+
+<td>{{ scan.id }}</td>
+
+<td>{{ scan.filename }}</td>
+
+<td>{{ scan.total_packets }}</td>
+
+<td>{{ scan.normal_packets }}</td>
+
+<td>{{ scan.attack_packets }}</td>
+
+<td>{{ scan.attack_percentage }}%</td>
+
+<td>
+
+{% if scan.risk=="HIGH" %}
+
+<span class="risk-high">
+{{ scan.risk }}
+</span>
+
+{% elif scan.risk=="MEDIUM" %}
+
+<span class="risk-medium">
+{{ scan.risk }}
+</span>
+
+{% else %}
+
+<span class="risk-low">
+{{ scan.risk }}
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ scan.upload_date }}</td>
+
+<td>
+
+<a href="{{ url_for('view_scan', scan_id=scan.id) }}" class="action-btn">
+👁
+</a>
+
+<a
+class="delete-btn"
+href="{{ url_for('delete_scan', scan_id=scan.id) }}"
+onclick="return confirm('Delete this scan?')">
+🗑
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

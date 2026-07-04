@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Intrusion Detection System</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='dashboard.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🛡 AI IDS</h2>
+
+    <ul>
+
+        <li class="active"
+        onclick="window.location='/dashboard'">
+
+            🏠 Dashboard
+
+        </li>
+
+        <li onclick="window.location='/history'">
+
+            📜 Scan History
+
+        </li>
+
+        <li onclick="window.location='/analytics'">
+
+            📊 Analytics
+
+        </li>
+
+        <li onclick="window.location='/settings'">
+
+            ⚙ Settings
+
+        </li>
+
+        <li onclick="window.location='/logout'">
+
+            🚪 Logout
+
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>🛡 AI Intrusion Detection System</h1>
+
+<p>
+
+Welcome,
+
+<b>{{ username }}</b>
+
+</p>
+
+</div>
+
+<div class="top-right">
+
+<div class="status-online">
+
+<span class="dot"></span>
+
+System Online
+
+</div>
+
+<div id="date"></div>
+
+<div id="clock"></div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Upload -->
+<!-- ========================= -->
+
+<div class="upload-card">
+
+<h2>
+
+📂 Upload Dataset
+
+</h2>
+
+<form
+action="/analyze"
+method="POST"
+enctype="multipart/form-data">
+
+<input
+type="file"
+name="file"
+required>
+
+<button type="submit">
+
+Analyze Dataset
+
+</button>
+
+</form>
+
+<a
+href="/download_report"
+class="download-btn">
+
+📄 Download PDF Report
+
+</a>
+
+</div>
+
+<!-- ========================= -->
+<!-- Statistics -->
+<!-- ========================= -->
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Packets</h3>
+
+<h1
+class="counter"
+data-target="{{ total }}">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card success">
+
+<h3>Normal Packets</h3>
+
+<h1
+class="counter"
+data-target="{{ normal }}">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card danger">
+
+<h3>Attack Packets</h3>
+
+<h1
+class="counter"
+data-target="{{ attack }}">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card warning">
+
+<h3>Attack %</h3>
+
+<h1
+class="counter-percent"
+data-target="{{ attack_percentage }}">
+
+0%
+
+</h1>
+
+</div>
+
+<div class="card risk">
+
+<h3>Threat Level</h3>
+
+<h1>
+
+{{ risk }}
+
+</h1>
+
+</div>
+
+</div>
+<!-- ================================= -->
+<!-- AI Intelligence Section -->
+<!-- ================================= -->
+
+<div class="ai-grid">
+
+    <div class="card ai-card">
+
+        <h2>🤖 AI Confidence</h2>
+
+        <div class="confidence-circle">
+
+            <h1>{{ confidence }}%</h1>
+
+        </div>
+
+        <p>
+            Model confidence for the latest prediction.
+        </p>
+
+    </div>
+
+    <div class="card recommendation-card">
+
+        <h2>🧠 AI Recommendation</h2>
+
+        <div class="recommendation-box">
+
+            {{ recommendation }}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- Attack Breakdown -->
+<!-- ================================= -->
+
+<div class="cards attack-cards">
+
+    <div class="card dos">
+
+        <h3>DoS</h3>
+
+        <h1>{{ dos }}</h1>
+
+    </div>
+
+    <div class="card probe">
+
+        <h3>Probe</h3>
+
+        <h1>{{ probe }}</h1>
+
+    </div>
+
+    <div class="card r2l">
+
+        <h3>R2L</h3>
+
+        <h1>{{ r2l }}</h1>
+
+    </div>
+
+    <div class="card u2r">
+
+        <h3>U2R</h3>
+
+        <h1>{{ u2r }}</h1>
+
+    </div>
+
+    <div class="card topattack">
+
+        <h3>Top Attack</h3>
+
+        <h1>{{ top_attack }}</h1>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- Top Features -->
+<!-- ================================= -->
+
+<div class="summary">
+
+    <h2>🧠 Top Important Features</h2>
+
+    <div class="feature-grid">
+
+        {% for feature in top_features %}
+
+        <div class="feature-box">
+
+            ⭐ {{ feature }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- Notifications -->
+<!-- ================================= -->
+
+<div class="summary">
+
+    <h2>🔔 System Notifications</h2>
+
+    <div class="notification success">
+
+        ✅ AI Model Loaded Successfully
+
+    </div>
+
+    <div class="notification info">
+
+        📂 Latest Dataset Processed Successfully
+
+    </div>
+
+    <div class="notification warning">
+
+        ⚠ Current Threat Level :
+        <b>{{ risk }}</b>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- Live System Monitor -->
+<!-- ================================= -->
+
+<div class="summary">
+
+<h2>🖥 Live System Monitor</h2>
+
+<table>
+
+<tr>
+
+<th>CPU Usage</th>
+
+<th>RAM Usage</th>
+
+<th>Disk Usage</th>
+
+</tr>
+
+<tr>
+
+<td id="cpu">0%</td>
+
+<td id="ram">0%</td>
+
+<td id="disk">0%</td>
+
+</tr>
+
+</table>
+
+</div>
+<!-- ================================= -->
+<!-- Dashboard Charts -->
+<!-- ================================= -->
+
+<div class="chart-container">
+
+    <div class="chart-box">
+
+        <h2>📊 Traffic Distribution</h2>
+
+        <canvas id="pieChart"></canvas>
+
+    </div>
+
+    <div class="chart-box">
+
+        <h2>📈 Packet Statistics</h2>
+
+        <canvas id="barChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- Attack Overview -->
+<!-- ================================= -->
+
+<div class="chart-container">
+
+    <div class="chart-box">
+
+        <h2>🚨 Attack Categories</h2>
+
+        <canvas id="attackChart"></canvas>
+
+    </div>
+
+    <div class="chart-box">
+
+        <h2>📉 Threat Level</h2>
+
+        <canvas id="riskChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- Latest Scan Summary -->
+<!-- ================================= -->
+
+<div class="summary">
+
+<h2>📋 Latest Scan Summary</h2>
+
+<table>
+
+<tr>
+
+<th>Total</th>
+
+<th>Normal</th>
+
+<th>Attack</th>
+
+<th>Attack %</th>
+
+<th>Risk</th>
+
+</tr>
+
+<tr>
+
+<td>{{ total }}</td>
+
+<td>{{ normal }}</td>
+
+<td>{{ attack }}</td>
+
+<td>{{ attack_percentage }}%</td>
+
+<td>{{ risk }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ================================= -->
+<!-- AI Scan Insights -->
+<!-- ================================= -->
+
+<div class="summary">
+
+<h2>🧠 AI Scan Insights</h2>
+
+<div class="feature-grid">
+
+<div class="feature-box">
+
+📦 Packets Analysed
+
+<br><br>
+
+<b>{{ total }}</b>
+
+</div>
+
+<div class="feature-box">
+
+🚨 Threat Level
+
+<br><br>
+
+<b>{{ risk }}</b>
+
+</div>
+
+<div class="feature-box">
+
+🎯 AI Confidence
+
+<br><br>
+
+<b>{{ confidence }}%</b>
+
+</div>
+
+<div class="feature-box">
+
+🔥 Highest Attack
+
+<br><br>
+
+<b>{{ top_attack }}</b>
+
+</div>
+
+<div class="feature-box">
+
+📅 Scan Time
+
+<br><br>
+
+<b>{{ scan_time if scan_time else "Latest Scan" }}</b>
+
+</div>
+
+<div class="feature-box">
+
+🛡 AI Status
+
+<br><br>
+
+<b>ACTIVE</b>
+
+</div>
+
+</div>
+
+</div>
+</body>
+</html>
+<script>
+
+// =========================================
+// Live Clock
+// =========================================
+
+function updateClock(){
+
+    const now = new Date();
+
+    document.getElementById("clock").innerHTML =
+    now.toLocaleTimeString();
+
+    document.getElementById("date").innerHTML =
+    now.toDateString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+
+// =========================================
+// Animated Counters
+// =========================================
+
+document.querySelectorAll(".counter").forEach(counter=>{
+
+    const update=()=>{
+
+        const target=+counter.dataset.target;
+
+        const current=+counter.innerText;
+
+        const increment=Math.ceil(target/100);
+
+        if(current<target){
+
+            counter.innerText=Math.min(
+                current+increment,
+                target
+            );
+
+            setTimeout(update,15);
+
+        }
+
+    }
+
+    update();
+
+});
+
+
+// =========================================
+// Percentage Counter
+// =========================================
+
+document.querySelectorAll(".counter-percent").forEach(counter=>{
+
+    const update=()=>{
+
+        const target=parseFloat(counter.dataset.target);
+
+        let current=parseFloat(counter.innerText)||0;
+
+        const increment=target/100;
+
+        if(current<target){
+
+            current=Math.min(current+increment,target);
+
+            counter.innerText=current.toFixed(1)+"%";
+
+            setTimeout(update,15);
+
+        }
+
+        else{
+
+            counter.innerText=target+"%";
+
+        }
+
+    }
+
+    update();
+
+});
+
+
+// =========================================
+// Values
+// =========================================
+
+const normal=Number("{{ normal }}");
+
+const attack=Number("{{ attack }}");
+
+const dos=Number("{{ dos }}");
+
+const probe=Number("{{ probe }}");
+
+const r2l=Number("{{ r2l }}");
+
+const u2r=Number("{{ u2r }}");
+
+
+// =========================================
+// Traffic Pie
+// =========================================
+
+new Chart(
+
+document.getElementById("pieChart"),
+
+{
+
+type:"pie",
+
+data:{
+
+labels:["Normal","Attack"],
+
+datasets:[{
+
+data:[normal,attack],
+
+backgroundColor:[
+
+"#00E676",
+
+"#FF5252"
+
+]
+
+}]
+
+}
+
+});
+
+
+// =========================================
+// Bar Chart
+// =========================================
+
+new Chart(
+
+document.getElementById("barChart"),
+
+{
+
+type:"bar",
+
+data:{
+
+labels:["Normal","Attack"],
+
+datasets:[{
+
+label:"Packets",
+
+data:[normal,attack],
+
+backgroundColor:[
+
+"#00E676",
+
+"#FF5252"
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+display:false
+
+}
+
+}
+
+}
+
+});
+
+
+// =========================================
+// Attack Types
+// =========================================
+
+new Chart(
+
+document.getElementById("attackChart"),
+
+{
+
+type:"doughnut",
+
+data:{
+
+labels:[
+
+"DoS",
+
+"Probe",
+
+"R2L",
+
+"U2R"
+
+],
+
+datasets:[{
+
+data:[
+
+dos,
+
+probe,
+
+r2l,
+
+u2r
+
+],
+
+backgroundColor:[
+
+"#ff4444",
+
+"#ff9800",
+
+"#3f51b5",
+
+"#9c27b0"
+
+]
+
+}]
+
+}
+
+});
+
+
+// =========================================
+// Threat Gauge
+// =========================================
+
+new Chart(
+
+document.getElementById("riskChart"),
+
+{
+
+type:"bar",
+
+data:{
+
+labels:["Threat"],
+
+datasets:[{
+
+label:"Attack %",
+
+data:[
+
+{{ attack_percentage }}
+
+],
+
+backgroundColor:"#ff4444"
+
+}]
+
+},
+
+options:{
+
+indexAxis:"y",
+
+scales:{
+
+x:{
+
+max:100
+
+}
+
+}
+
+}
+
+});
+
+
+
+// =========================================
+// Live System Status
+// =========================================
+
+function updateSystemStatus(){
+
+fetch("/system_status")
+
+.then(response=>response.json())
+
+.then(data=>{
+
+document.getElementById("cpu").innerHTML=data.cpu+"%";
+
+document.getElementById("ram").innerHTML=data.ram+"%";
+
+document.getElementById("disk").innerHTML=data.disk+"%";
+
+})
+
+.catch(error=>console.log(error));
+
+}
+
+updateSystemStatus();
+
+setInterval(updateSystemStatus,3000);
+
+</script>
+
+</body>
+
+</html>
